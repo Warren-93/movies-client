@@ -4,7 +4,7 @@ React frontend for browsing movies, watching trailers, and leaving reviews. Talk
 
 ## Tech stack
 
-- React 18 + React Router
+- React 18 + Vite + React Router
 - React Bootstrap / Bootstrap 4
 - MUI (movie carousel)
 - react-player (YouTube trailer playback)
@@ -29,14 +29,18 @@ Requires the [Movies API](https://github.com/Warren-93/movies-api) running (defa
 2. Start the dev server:
 
    ```bash
-   npm start
+   npm run dev
    ```
 
-By default the app talks to `http://localhost:8080`. To point at a different backend, set `REACT_APP_API_BASE_URL` before starting, e.g.:
+By default the app talks to `http://localhost:8080`. To point at a different backend, set `VITE_API_BASE_URL` before starting, e.g.:
 
 ```bash
-REACT_APP_API_BASE_URL=https://your-api-host npm start
+VITE_API_BASE_URL=https://your-api-host npm run dev
 ```
+
+## Deployment
+
+Deployed on Vercel. `vercel.json` rewrites all paths to `index.html` so client-side routing (deep links, refreshes) works on the static host. Set `VITE_API_BASE_URL` as a Vercel project environment variable pointing at the deployed [Movies API](https://github.com/Warren-93/movies-api).
 
 ## Notes
 

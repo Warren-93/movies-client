@@ -1,6 +1,8 @@
 import './Hero.css';
-import Carousel from 'react-material-ui-carousel';
-import { Paper } from '@mui/material';
+import * as CarouselModule from 'react-material-ui-carousel';
+import Paper from '@mui/material/Paper';
+
+const Carousel = CarouselModule.default?.default ?? CarouselModule.default;
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCirclePlay } from '@fortawesome/free-solid-svg-icons';
 import {Link, useNavigate} from "react-router-dom";

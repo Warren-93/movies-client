@@ -1,8 +1,10 @@
 import {useParams} from 'react-router-dom';
-import ReactPlayer from 'react-player';
+import * as ReactPlayerModule from 'react-player';
 import './Trailer.css';
 
 import React from 'react'
+
+const ReactPlayer = ReactPlayerModule.default?.default ?? ReactPlayerModule.default;
 
 const Trailer = () => {
 

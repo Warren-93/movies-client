@@ -17,7 +17,7 @@ function App() {
   const [reviews, setReviews] = useState([]);
 
   const getMovies = async () =>{
-    
+
     try
     {
 
@@ -25,7 +25,7 @@ function App() {
 
       setMovies(response.data);
 
-    } 
+    }
     catch(err)
     {
       console.log(err);
@@ -33,8 +33,8 @@ function App() {
   }
 
   const getMovieData = async (movieId) => {
-     
-    try 
+
+    try
     {
         const response = await api.get(`/api/v1/movies/movieByImdb${movieId}`);
 
@@ -43,10 +43,10 @@ function App() {
         setMovie(singleMovie);
 
         setReviews(singleMovie.reviews ?? []);
-        
 
-    } 
-    catch (error) 
+
+    }
+    catch (error)
     {
       console.error(error);
     }
