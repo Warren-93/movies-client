@@ -1,95 +1,60 @@
-import {useEffect, useRef} from 'react';
-import api from '../../api/axiosConfig';
-import {useParams} from 'react-router-dom';
-import {Container, Row, Col} from 'react-bootstrap';
+import { useEffect, useRef, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import useMovieDetail from '../../hooks/useMovieDetail';
+import { addReview as postReview } from '../../api/movies';
 import ReviewForm from '../reviewForm/ReviewForm';
 
-import React from 'react'
+const Reviews = () => {
+  const revText = useRef();
+  const { tmdbId } = useParams();
+  const { movie, loading } = useMovieDetail(tmdbId);
+  const [reviews, setReviews] = useState([]);
 
-const Reviews = ({getMovieData,movie,reviews,setReviews}) => {
+  useEffect(() => {
+    setReviews(movie?.reviews ?? []);
+  }, [movie]);
 
-    const revText = useRef();
-    let params = useParams();
-    const movieId = params.movieId;
+  const addReview = async (e) => {
+    e.preventDefault();
+    const rev = revText.current;
+    if (!rev.value.trim() || !movie?.imdbId) return;
 
-    useEffect(()=>{
-        getMovieData(movieId);
-    },[])
-
-    const addReview = async (e) =>{
-        e.preventDefault();
-
-        const rev = revText.current;
-
-        try
-        {
-            const response = await api.post("/api/v1/reviews",{body:rev.value,imdbId:movieId});
-
-            const updatedReviews = [...reviews, response.data];
-
-            rev.value = "";
-
-            setReviews(updatedReviews);
-        }
-        catch(err)
-        {
-            console.error(err);
-        }
-
-
-
-
+    try {
+      const saved = await postReview(movie.imdbId, rev.value.trim());
+      setReviews((prev) => [...prev, saved]);
+      rev.value = '';
+    } catch (err) {
+      console.error(err);
     }
+  };
+
+  if (loading) {
+    return <div className="p-10 text-center text-neutral-500 dark:text-neutral-400">Loading...</div>;
+  }
 
   return (
-    <Container>
-        <Row>
-            <Col><h3>Reviews</h3></Col>
-        </Row>
-        <Row className="mt-2">
-            <Col>
-                <img src={movie?.poster} alt="" />
-            </Col>
-            <Col>
-                {
-                    <>
-                        <Row>
-                            <Col>
-                                <ReviewForm handleSubmit={addReview} revText={revText} labelText = "Write a Review?" />
-                            </Col>
-                        </Row>
-                        <Row>
-                            <Col>
-                                <hr />
-                            </Col>
-                        </Row>
-                    </>
-                }
-                {
-                    reviews?.map((r) => {
-                        return(
-                            <React.Fragment key={r.id}>
-                                <Row>
-                                    <Col>{r.body}</Col>
-                                </Row>
-                                <Row>
-                                    <Col>
-                                        <hr />
-                                    </Col>
-                                </Row>
-                            </React.Fragment>
-                        )
-                    })
-                }
-            </Col>
-        </Row>
-        <Row>
-            <Col>
-                <hr />
-            </Col>
-        </Row>
-    </Container>
-  )
-}
+    <div className="mx-auto max-w-3xl px-6 py-10">
+      <h1 className="mb-2 text-2xl font-semibold text-cyan-900 dark:text-cyan-100">{movie?.title}</h1>
+      {movie?.overview && (
+        <p className="mb-6 text-sm text-neutral-600 dark:text-neutral-400">{movie.overview}</p>
+      )}
+      <div className="flex flex-col gap-6 sm:flex-row">
+        <img src={movie?.poster} alt="" className="h-56 w-38 self-start rounded-lg object-cover shadow-md" />
+        <div className="flex flex-1 flex-col gap-6">
+          <ReviewForm handleSubmit={addReview} revText={revText} labelText="Write a Review?" />
+          <hr className="border-cyan-100 dark:border-cyan-900" />
+          <div className="flex flex-col gap-4">
+            {reviews.map((r) => (
+              <div key={r.id}>
+                <p className="text-sm text-neutral-700 dark:text-neutral-300">{r.body}</p>
+                <hr className="mt-4 border-cyan-100 dark:border-cyan-900" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-export default Reviews
+export default Reviews;

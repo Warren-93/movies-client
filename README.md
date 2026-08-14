@@ -1,20 +1,23 @@
 # Movies Client
 
-React frontend for browsing movies, watching trailers, and leaving reviews. Talks to the [Movies API](https://github.com/Warren-93/movies-api) backend.
+React frontend for browsing movies, watching trailers, and leaving reviews. Movie data (now playing, popular, upcoming, top rated, search) comes live from [TMDB](https://www.themoviedb.org/) via the [Movies API](https://github.com/Warren-93/movies-api) backend, which also stores user-submitted reviews.
 
 ## Tech stack
 
 - React 18 + Vite + React Router
-- React Bootstrap / Bootstrap 4
-- MUI (movie carousel)
+- Tailwind CSS v4
+- Embla Carousel (movie rows)
 - react-player (YouTube trailer playback)
+- react-icons
 - Axios
 
 ## Features
 
-- Browse movies in a carousel on the home page
+- Browse Now Playing, Popular, Upcoming, and Top Rated movies in horizontally scrollable rows
+- Search movies by title
 - Play a movie's trailer inline
 - Read and submit reviews for a movie
+- Dark mode, persisted across visits
 
 ## Running locally
 
@@ -41,7 +44,3 @@ VITE_API_BASE_URL=https://your-api-host npm run dev
 ## Deployment
 
 Deployed on Vercel. `vercel.json` rewrites all paths to `index.html` so client-side routing (deep links, refreshes) works on the static host. Set `VITE_API_BASE_URL` as a Vercel project environment variable pointing at the deployed [Movies API](https://github.com/Warren-93/movies-api).
-
-## Notes
-
-- Login/Register are UI placeholders only — no auth is wired up yet.

@@ -1,13 +1,27 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import 'tailwindcss';
+
+@theme {
+  --color-cyan-50: #f0fcff;
+  --color-cyan-100: #e6fafe;
+  --color-cyan-200: #d7f8fe;
+  --color-cyan-300: #c3f4fd;
+  --color-cyan-400: #a5eefd;
+  --color-cyan-500: #7ee7fc;
+  --color-cyan-600: #06b7db;
+  --color-cyan-700: #09aacd;
+  --color-cyan-800: #0e8aaa;
+  --color-cyan-900: #053b48;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
 }

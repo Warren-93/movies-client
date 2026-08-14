@@ -1,22 +1,37 @@
-import {useParams} from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import * as ReactPlayerModule from 'react-player';
+import useMovieDetail from '../../hooks/useMovieDetail';
 import './Trailer.css';
-
-import React from 'react'
 
 const ReactPlayer = ReactPlayerModule.default?.default ?? ReactPlayerModule.default;
 
 const Trailer = () => {
+  const { tmdbId } = useParams();
+  const { movie, loading, error } = useMovieDetail(tmdbId);
 
-    let params = useParams();
-    let key = params.ytTrailerId;
+  if (loading) {
+    return <div className="p-10 text-center text-neutral-500 dark:text-neutral-400">Loading trailer...</div>;
+  }
+
+  if (error || !movie?.trailerKey) {
+    return (
+      <div className="p-10 text-center text-neutral-500 dark:text-neutral-400">
+        No trailer available for this movie.
+      </div>
+    );
+  }
 
   return (
     <div className="react-player-container">
-      {(key!=null)?<ReactPlayer controls={true} playing={true} url ={`https://www.youtube.com/watch?v=${key}`}
-      width = '100%' height='100%' />:null}
+      <ReactPlayer
+        controls
+        playing
+        url={`https://www.youtube.com/watch?v=${movie.trailerKey}`}
+        width="100%"
+        height="100%"
+      />
     </div>
-  )
-}
+  );
+};
 
-export default Trailer
+export default Trailer;
